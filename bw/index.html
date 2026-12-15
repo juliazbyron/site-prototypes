@@ -1,0 +1,305 @@
+<!doctype html><html><head><meta name="robots" content="noindex,nofollow"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>NHIC Website Prototype 1_B&amp;W</title>
+
+<style>
+/* Layout concept: greyscale wireframe of the Neighborhood Poster concept. Two pages (Home, Get help), one responsive layout, phone menu under 900px. */
+:root{
+  --bg:#FFFFFF; --fg:#333333; --muted:#595959; --soft:#F0F0F0; --line:#333333;
+  --strip:#CCCCCC; --stripfg:#333333;
+  --band:#333333; --bandfg:#FFFFFF; --bandsoft:#E0E0E0;
+  --btn:#333333; --btnfg:#FFFFFF;
+  --ph:#BFBFBF; --phfg:#444444; --logo:#8C8C8C;
+  --font:Arial,Helvetica,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161616; --fg:#E6E6E6; --muted:#A8A8A8; --soft:#242424; --line:#E6E6E6;
+    --strip:#4A4A4A; --stripfg:#FFFFFF;
+    --band:#262626; --bandfg:#FFFFFF; --bandsoft:#D0D0D0;
+    --btn:#E6E6E6; --btnfg:#161616;
+    --ph:#3A3A3A; --phfg:#CFCFCF; --logo:#6E6E6E;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161616; --fg:#E6E6E6; --muted:#A8A8A8; --soft:#242424; --line:#E6E6E6;
+  --strip:#4A4A4A; --stripfg:#FFFFFF;
+  --band:#262626; --bandfg:#FFFFFF; --bandsoft:#D0D0D0;
+  --btn:#E6E6E6; --btnfg:#161616;
+  --ph:#3A3A3A; --phfg:#CFCFCF; --logo:#6E6E6E;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.5 var(--font);overflow-x:hidden}
+a{color:inherit}
+a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
+.band .wrap :focus-visible,.strip :focus-visible{outline-color:currentColor}
+.wrap{max-width:1160px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--font);font-weight:700;margin:0;text-wrap:balance}
+
+/* strip + language */
+.strip{background:var(--strip);color:var(--stripfg)}
+.strip .wrap{padding-block:12px;display:flex;gap:8px;align-items:center}
+.lang{min-height:44px;min-width:56px;border:2px solid currentColor;background:transparent;color:inherit;font:700 15px var(--font);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0 12px}
+.lang[aria-pressed="true"]{background:var(--btn);color:var(--btnfg);border-color:var(--btn)}
+
+/* header */
+.top>.wrap{padding-block:16px;display:flex;align-items:center;gap:12px;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0}
+.logo{flex:none;width:48px;height:48px;background:var(--logo)}
+.brand span{font-weight:700;font-size:19px;line-height:1.15}
+.menu-btn{flex:none;width:48px;height:48px;border:0;background:transparent;color:var(--fg);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.nav-inline{display:none}
+.nav-inline a,.nav-panel a{text-decoration:none;font-weight:600}
+.nav-inline a[aria-current="page"],.nav-panel a[aria-current="page"]{text-decoration:underline;text-underline-offset:6px}
+.donate{background:var(--btn);color:var(--btnfg);padding:12px 24px;font-weight:700}
+.nav-panel{border-top:2px solid var(--line);border-bottom:2px solid var(--line)}
+.nav-panel .wrap{padding-block:8px;display:flex;flex-direction:column}
+.nav-panel a{padding:14px 0;border-bottom:1px solid var(--muted)}
+.nav-panel a:last-child{border-bottom:0}
+.top{border-bottom:2px solid var(--line)}
+@media (min-width:900px){
+  .brand span{font-size:28px}
+  .menu-btn{display:none}
+  .nav-panel{display:none}
+  .nav-inline{display:flex;align-items:center;gap:8px 28px}
+  .nav-inline a{padding:10px 0}
+  .nav-inline a.donate{padding:12px 24px}
+  .top{border-bottom:0}
+  .top>.wrap{padding-block:20px}
+}
+
+/* hotline + SALUTE */
+.band{background:var(--band);color:var(--bandfg)}
+.band .wrap{padding-block:40px 56px;display:flex;flex-direction:column;gap:28px}
+.band h2{font-size:clamp(32px,5vw,56px);line-height:1.08}
+.hotline{align-self:flex-start;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;background:var(--strip);color:var(--stripfg);padding:18px 24px;max-width:100%}
+.hotline b{font-size:clamp(26px,4vw,32px)}
+.band p{margin:0;color:var(--bandsoft)}
+.salute{display:grid;grid-template-columns:repeat(auto-fit,minmax(max(260px,calc((100% - 64px) / 3)),1fr));gap:8px 32px;margin:0;padding:0;list-style:none}
+.salute li{display:flex;gap:16px;align-items:center;padding:12px 0;min-width:0}
+.ic{flex:none;width:56px;height:56px;border:3px solid var(--strip);display:flex;align-items:center;justify-content:center;color:var(--strip)}
+.salute strong{display:block;font-size:24px;line-height:1.1}
+.salute span{display:block;min-width:0}
+
+/* hero */
+.hero .wrap{padding-block:40px 56px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:40px 48px;align-items:center}
+.hero h1{font-size:clamp(38px,6vw,68px);line-height:1.04}
+.hero p{margin:0;font-size:20px;max-width:30em}
+.stack{display:flex;flex-direction:column;gap:24px;min-width:0}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{background:var(--btn);color:var(--btnfg);text-decoration:none;padding:16px 28px;font-weight:700;font-size:18px;border:2px solid var(--btn)}
+.btn.ghost{background:transparent;color:var(--fg);border-color:var(--fg)}
+.ph{background:var(--ph);border:2px solid var(--line);color:var(--phfg);font-weight:700;aspect-ratio:4/3;max-width:100%;display:flex;align-items:center;justify-content:center}
+
+/* get help */
+.help .wrap{padding-block:24px 72px;display:flex;flex-wrap:wrap;gap:32px 48px}
+.side{flex:1 1 100%;min-width:0;align-self:flex-start}
+@media (min-width:900px){.side{flex:0 0 260px}}
+.side nav{background:var(--band);color:var(--bandfg);padding:24px}
+.side h2{font-size:24px;margin-bottom:8px}
+.side a{display:block;padding:10px 0;color:var(--bandsoft);text-decoration:none;border-top:1px solid #6A6A6A}
+.side a[aria-current="page"]{background:var(--bg);color:var(--fg);margin:0 -12px;padding-left:12px;font-weight:700;border-top:0}
+.article{flex:999 1 340px;min-width:0;display:flex;flex-direction:column;gap:28px}
+.crumb{margin:0;font-size:15px;color:var(--muted)}
+.article h1{font-size:clamp(34px,5vw,56px);line-height:1.06}
+.lead{margin:0;font-size:20px;max-width:34em}
+.callout{background:var(--strip);color:var(--stripfg);padding:20px 24px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+.callout b{font-size:19px}
+.callout .num{background:var(--btn);color:var(--btnfg);padding:12px 22px;font-weight:700}
+.rows section{border-top:2px solid var(--line);padding:24px 0;display:flex;flex-direction:column;gap:8px}
+.rows section:last-child{border-bottom:2px solid var(--line)}
+.rows h2{font-size:28px}
+.rows p{margin:0;color:var(--muted)}
+.rows .row{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
+.outline{border:2px solid var(--fg);padding:12px 22px;font-weight:700;text-decoration:none}
+.note{margin:0;font-size:15px;background:var(--soft);padding:16px 20px;color:var(--muted)}
+
+/* footer */
+footer{background:var(--band);color:var(--bandfg)}
+footer .wrap{padding-block:40px;display:flex;flex-direction:column;gap:16px}
+.foot-row{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between}
+.foot-brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:24px;min-width:0}
+.foot-brand .logo{width:69px;height:69px}
+.social{display:flex;gap:16px}
+.social a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:2px solid var(--bandfg)}
+footer p{margin:0;max-width:44em;color:var(--bandsoft);font-size:15px}
+
+[data-view]{display:none}
+[data-view].on{display:block}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+
+<div class="strip">
+  <div class="wrap" role="group" aria-label="Language">
+    <button class="lang" id="lang-en" aria-pressed="true" type="button">EN</button>
+    <button class="lang" id="lang-es" aria-pressed="false" type="button">ES</button>
+    <button class="lang" type="button" aria-label="Other languages"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></button>
+  </div>
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#home"><div class="logo" aria-label="Logo placeholder"></div><span>New Haven Immigrants Coalition</span></a>
+    <nav class="nav-inline" aria-label="Main">
+      <a href="#get-help" data-nav="get-help" data-es="Obtener ayuda">Get help</a>
+      <a href="#home" data-nav="none" data-es="Participa">Get involved</a>
+      <a href="#home" data-nav="none" data-es="Acerca de">About</a>
+      <a href="#home" data-nav="none" data-es="Novedades">Updates</a>
+      <a class="donate" href="#home" data-nav="none" data-es="Donar">Donate</a>
+    </nav>
+    <button class="menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-panel"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  </div>
+  <nav class="nav-panel" id="nav-panel" aria-label="Main" hidden>
+    <div class="wrap">
+      <a href="#home" data-nav="home" data-es="Inicio">Home</a>
+      <a href="#get-help" data-nav="get-help" data-es="Obtener ayuda">Get help</a>
+      <a href="#home" data-nav="none" data-es="Participa">Get involved</a>
+      <a href="#home" data-nav="none" data-es="Acerca de">About</a>
+      <a href="#home" data-nav="none" data-es="Novedades">Updates</a>
+      <a href="#home" data-nav="none" data-es="Donar">Donate</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+<!-- HOME -->
+<div data-view="home" id="view-home">
+  <section class="band">
+    <div class="wrap">
+      <h2 id="s-title">If you think you see ICE, call us.</h2>
+      <div class="hotline"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg><b>854-666-4472</b></div>
+      <p id="s-sub">Tell us what you see:</p>
+      <ul class="salute" id="s-list"></ul>
+    </div>
+  </section>
+  <section class="hero">
+    <div class="wrap">
+      <div class="stack">
+        <h1 data-es="En New Haven, estamos juntos.">In New Haven, we stand together.</h1>
+        <p data-es="NHIC es una coalición formada por voluntarios. Si tú o alguien que conoces necesita ayuda, o si quieres ayudar, empieza aquí.">NHIC is an all-volunteer coalition. If you or someone you know needs help, or you want to help, start here.</p>
+        <div class="btns">
+          <a class="btn" href="#get-help" data-es="Necesito ayuda">I need help</a>
+          <a class="btn ghost" href="#home" data-es="Quiero ayudar">I want to help</a>
+        </div>
+      </div>
+      <div class="ph" role="img" aria-label="Image placeholder" data-es="Imagen">Image</div>
+    </div>
+  </section>
+</div>
+
+<!-- GET HELP -->
+<div data-view="get-help" id="view-get-help">
+  <div class="help">
+    <div class="wrap">
+      <aside class="side">
+        <nav aria-label="Get help">
+          <h2 data-es="Obtener ayuda">Get help</h2>
+          <a href="#get-help" data-es="Llamar a la línea directa">Call the hotline</a>
+          <a href="#get-help" aria-current="page" data-es="Conoce tus derechos">Know your rights</a>
+          <a href="#get-help" data-es="Apoyo en caso de detención">Detention support</a>
+          <a href="#get-help" data-es="Acompañamiento en la corte">Court accompaniment</a>
+          <a href="#get-help" data-es="Plan de emergencia familiar ↗">Family emergency planning ↗</a>
+          <a href="#get-help" data-es="Cartel para negocios ↗">Business poster ↗</a>
+        </nav>
+      </aside>
+      <article class="article">
+        <p class="crumb"><a href="#home" data-es="Inicio">Home</a> / <span data-es="Obtener ayuda">Get help</span> / <span data-es="Conoce tus derechos">Know your rights</span></p>
+        <h1 data-es="Conoce tus derechos">Know your rights</h1>
+        <p class="lead" data-es="[Introducción de un párrafo, escrita por NHIC.]">[One-paragraph intro, written by NHIC.]</p>
+        <div class="callout"><b data-es="Si crees ver a ICE, llama a la línea directa.">If you think you see ICE, call the hotline.</b><span class="num">854-666-4472</span></div>
+        <div class="rows">
+          <section><h2 data-es="Si ICE llega a tu puerta">If ICE comes to your door</h2><p data-es="[Orientación escrita por NHIC.]">[Written guidance from NHIC.]</p></section>
+          <section><h2 data-es="Si te detienen">If you are stopped</h2><p data-es="[Orientación escrita por NHIC.]">[Written guidance from NHIC.]</p></section>
+          <section><h2 data-es="Si alguien es detenido">If someone is detained</h2><p data-es="[Breve resumen, luego enlace a Apoyo en caso de detención.]">[Short summary, then link to Detention support.]</p></section>
+          <section class="row"><div><h2 data-es="Guía imprimible">Printable guide</h2><p data-es="Un PDF que puedes imprimir o compartir.">A PDF you can print or share.</p></div><a class="outline" href="#get-help" data-es="Descargar PDF ↗">Download PDF ↗</a></section>
+        </div>
+        <p class="note" data-es="Esta es información general, no asesoría legal. [Texto de aviso legal de NHIC.]">This is general information, not legal advice. [Legal disclaimer text from NHIC.]</p>
+      </article>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-row">
+      <div class="foot-brand"><div class="logo" aria-label="Logo placeholder"></div><span>New Haven Immigrants Coalition</span></div>
+      <div class="social">
+        <a href="#home" aria-label="Instagram"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></svg></a>
+        <a href="#home" aria-label="Facebook"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+      </div>
+    </div>
+    <p data-es="Este sitio comparte información general y no es asesoría legal. [Texto de aviso legal de NHIC.] [Declaración del patrocinador fiscal.]">This site shares general information and is not legal advice. [Legal disclaimer text from NHIC.] [Fiscal sponsor statement.]</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var ICONS={
+    people:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+    activity:'<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
+    pin:'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+    shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+    clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+    vehicle:'<path d="M1 3h15v13H1zM16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>'
+  };
+  var TEXT={
+    en:{title:'If you think you see ICE, call us.',sub:'Tell us what you see:',items:[
+      ['people','Size','How many ICE officers or vehicles?'],['activity','Activity','What are they doing?'],['pin','Location','Where exactly?'],
+      ['shield','Uniform','What are they wearing?'],['clock','Time','When did you see them?'],['vehicle','Equipment','Vehicles, weapons, cameras?']]},
+    es:{title:'¿Crees ver a ICE? Llámanos.',sub:'Cuéntanos lo que ves:',items:[
+      ['activity','Actividad / acción','¿Qué están haciendo?'],['people','¿Cuántos?','¿Cuántos oficiales de ICE o vehículos?'],['clock','Tiempo de avistamiento','¿Cuándo los viste?'],
+      ['pin','Ubicación / dirección','¿Dónde exactamente?'],['vehicle','Armas / equipo','¿Armas, vehículos, cámaras?'],['shield','Ropa / uniforme','¿Qué llevan puesto?']]}
+  };
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+  var cur='en';
+  var tr=document.querySelectorAll('[data-es]');
+  tr.forEach(function(el){el.setAttribute('data-en',el.textContent)});
+  function setLang(l){
+    var t=TEXT[l];
+    cur=l;
+    tr.forEach(function(el){el.textContent=el.getAttribute(l==='es'?'data-es':'data-en')});
+    document.getElementById('s-title').textContent=t.title;
+    document.getElementById('s-sub').textContent=t.sub;
+    document.getElementById('s-list').innerHTML=t.items.map(function(i){
+      return '<li><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICONS[i[0]]+'</svg></div><div style="min-width:0"><strong>'+esc(i[1])+'</strong><span>'+esc(i[2])+'</span></div></li>';
+    }).join('');
+    document.getElementById('lang-en').setAttribute('aria-pressed',String(l==='en'));
+    document.getElementById('lang-es').setAttribute('aria-pressed',String(l==='es'));
+    document.documentElement.lang=l;
+    menu(!panel.hidden);
+  }
+  document.getElementById('lang-en').onclick=function(){setLang('en')};
+  document.getElementById('lang-es').onclick=function(){setLang('es')};
+
+  var panel=document.getElementById('nav-panel'),btn=document.getElementById('menu-btn');
+  function menu(open){
+    panel.hidden=!open;
+    btn.setAttribute('aria-expanded',String(open));
+    btn.setAttribute('aria-label',cur==='es'?(open?'Cerrar menú':'Abrir menú'):(open?'Close menu':'Open menu'));
+  }
+  btn.onclick=function(){menu(panel.hidden)};
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')menu(false)});
+  panel.addEventListener('click',function(e){if(e.target.closest('a'))menu(false)});
+
+  function route(first){
+    var h=first===true?'home':(location.hash||'#home').replace('#','');
+    if(h!=='get-help')h='home';
+    document.querySelectorAll('[data-view]').forEach(function(v){v.classList.toggle('on',v.getAttribute('data-view')===h)});
+    document.querySelectorAll('[data-nav]').forEach(function(a){
+      if(a.getAttribute('data-nav')===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+    });
+    menu(false);
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',function(){route()});
+  setLang('en');
+  /* Always open on Home, even if the link was copied while on another page. */
+  if(location.hash!=='#home')location.hash='#home';
+  route(true);
+})();
+</script>
+
+</body></html>
